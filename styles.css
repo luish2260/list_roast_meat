@@ -123,11 +123,29 @@ input[type=checkbox] {
 
 @media(max-width:480px) {
   .g {
-    grid-template-columns: 1fr 1fr 2.6rem
+    grid-template-columns: 1fr 6.5rem 2.6rem
   }
 
   .g .con {
     grid-column: 1/-1;
     margin-top: 8px
+  }
+}
+
+@media(max-width:360px) {
+  body {
+    padding: 10px
+  }
+
+  h1 {
+    font-size: 1.6rem
+  }
+
+  .g {
+    grid-template-columns: 1fr 2.6rem
+  }
+
+  .g select {
+    grid-column: 1/-1
   }
 }
