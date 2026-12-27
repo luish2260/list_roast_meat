@@ -26,7 +26,7 @@ function dibujar() {
   ])));
   $("gastos").replaceChildren(...d.g.map(g => {
     const s = el("select", { ariaLabel: "Pagó", onchange: e => { g.q = +e.target.value; cambio() } },
-      [new Option("¿Quién pagó?", 0), ...d.p.map(x => new Option(x.n, x.id))]);
+      [new Option("¿Quién pagó?", 0), ...d.p.filter(x => x.v || x.id === g.q).map(x => new Option(x.v ? x.n : x.n + " (ausente)", x.id))]);
     s.value = g.q;
     return el("div", { className: "f g" }, [
       el("input", { className: "con", value: g.c, placeholder: "Concepto", oninput: e => { g.c = e.target.value; cambio() } }),
